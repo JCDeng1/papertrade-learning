@@ -72,7 +72,10 @@
     if (!isEnglish()) return value;
     return EN_TEXT_ENTRIES.reduce((text, [zh, en]) => text.split(zh).join(en), String(value));
   }
-  function localizeMarkup(markup) { return localizeText(markup).replace(/>股</g, ">shares<"); }
+  function localizeMarkup(markup) {
+    const localized = localizeText(markup);
+    return isEnglish() ? localized.replace(/>股</g, ">shares<") : localized;
+  }
   let state = loadState();
   let currentView = "learn";
   let currentMarket = "TW";
