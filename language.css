@@ -1,2 +1,2 @@
-html[lang="en"] .share-unit.active::after{content:"1 share"}
-@media(max-width:390px){html[lang="en"] .welcome-row>.primary-btn::after{content:"+ Trade"}}
+html.english .share-unit.active::after{content:"1 share"!important}
+@media(max-width:390px){html.english .welcome-row>.primary-btn::after{content:"+ Trade"!important}}
