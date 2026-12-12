@@ -1,5 +1,7 @@
 # PaperTrade｜臺股與美股模擬交易練習
 
+> 🌐 **直接線上使用（Live Demo）**：[https://jcdeng1.github.io/papertrade-learning/](https://jcdeng1.github.io/papertrade-learning/)
+
 一個以零基礎投資教學為主的手機優先網頁 App（PWA）。從股票與 ETF、股價折線圖、K 線和成交量開始，搭配風險概念圖、短課程與小測驗，再進入臺股／美股模擬下單練習。
 
 ## 在電腦上開啟
