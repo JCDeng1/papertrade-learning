@@ -30,6 +30,27 @@
     ["holdings", "我的持倉", "<path d='M4 19V5'/><path d='M4 19h17'/><path d='m7 15 4-5 3 2 5-7'/"],
     ["history", "委託紀錄", "<path d='M8 6h13'/><path d='M8 12h13'/><path d='M8 18h13'/><path d='M3 6h.01'/><path d='M3 12h.01'/><path d='M3 18h.01'/"]
   ];
+  const GLOSSARY_TERMS = [
+    { category: "basics", zh: "股票", en: "Stock", zhDefinition: "持有股票代表持有公司的一小部分。股價會波動，並不保證獲利。", enDefinition: "A stock represents a small ownership share in a company. Its price can move, and gains are not guaranteed.", zhExample: "買進 1 股台積電，代表持有公司很小的一部分。", enExample: "Buying one share of Apple means owning a very small part of the company." },
+    { category: "basics", zh: "股票代號", en: "Ticker symbol", zhDefinition: "用來辨認市場商品的簡短代碼。臺股常用數字，美股常用英文字母。", enDefinition: "A short code used to identify an asset. Taiwan tickers often use numbers; U.S. tickers often use letters.", zhExample: "台積電代號 2330；Apple 代號 AAPL。", enExample: "TSMC's Taiwan ticker is 2330; Apple's U.S. ticker is AAPL." },
+    { category: "basics", zh: "ETF", en: "ETF", zhDefinition: "在交易所買賣的基金，可能持有多家公司或其他資產，內容依商品而異。", enDefinition: "A fund traded on an exchange. It may hold many companies or other assets; contents vary by fund.", zhExample: "買進 ETF 前，要先查看它追蹤什麼、持有哪些標的與收取哪些費用。", enExample: "Before buying an ETF, check what it tracks, what it holds, and what fees apply." },
+    { category: "basics", zh: "指數", en: "Index", zhDefinition: "用一套規則追蹤一組市場或資產的指標，本身通常不是可直接買進的股票。", enDefinition: "A measure that tracks a group of assets using defined rules. An index itself is usually not a stock you can buy directly.", zhExample: "追蹤指數的 ETF，會依基金規則持有相關資產。", enExample: "An index-tracking ETF holds assets according to the fund's rules." },
+    { category: "charts", zh: "股價", en: "Share price", zhDefinition: "市場買賣形成的單股價格，會隨供需和市場資訊變化。", enDefinition: "The market price for one share. It changes with supply, demand, and market information.", zhExample: "股價上漲不代表未來一定繼續上漲。", enExample: "A rising share price does not mean it will keep rising." },
+    { category: "charts", zh: "漲跌幅", en: "Percentage change", zhDefinition: "價格相對於比較基準上漲或下跌的百分比。先確認畫面比較的是哪一段期間。", enDefinition: "The percentage a price has risen or fallen relative to a reference point. Check which time period is being compared.", zhExample: "+2% 表示相對比較基準上漲 2%，不表示之後仍會上漲。", enExample: "+2% means the price is up 2% against its reference point; it does not predict what happens next." },
+    { category: "charts", zh: "成交量", en: "Trading volume", zhDefinition: "一段時間內成交的股數或張數，用來觀察交易活躍程度。", enDefinition: "The number of shares or lots traded during a period. It shows trading activity, not future direction.", zhExample: "成交量變大代表交易較活躍，不等於股價一定會漲。", enExample: "Higher volume means more trading activity; it does not mean the price must rise." },
+    { category: "charts", zh: "K 線", en: "Candlestick", zhDefinition: "用開盤、收盤、最高與最低價畫成的圖形；每根代表一段時間。", enDefinition: "A chart shape showing open, close, high, and low prices for one time period.", zhExample: "閱讀 K 線時，同時看實體、影線和圖表的時間區間。", enExample: "When reading a candle, check its body, wicks, and the chart's time interval." },
+    { category: "orders", zh: "委託", en: "Order", zhDefinition: "透過券商送出的買進或賣出指示，包含標的、數量和委託方式。", enDefinition: "An instruction to buy or sell through a broker, including the asset, quantity, and order type.", zhExample: "送出前再次確認買賣方向、股票代號、股數和預估金額。", enExample: "Before submitting, review the side, ticker, share quantity, and estimated amount." },
+    { category: "orders", zh: "市價單", en: "Market order", zhDefinition: "以市場可成交價格尋找成交機會；成交價格可能不同於送單時看到的價格。", enDefinition: "Seeks a fill at available market prices. The final price may differ from the one shown when you submit.", zhExample: "市價單重視成交機會，但無法預先固定最後成交價。", enExample: "A market order prioritizes a chance to fill, but does not set the final price in advance." },
+    { category: "orders", zh: "限價單", en: "Limit order", zhDefinition: "自行設定可接受的最高買進價或最低賣出價；價格條件未達到時可能不成交。", enDefinition: "Sets the highest price you will pay or the lowest you will accept. It may not fill if the price is not reached.", zhExample: "買進限價單可以控制最高出價，但不保證成交。", enExample: "A buy limit controls your maximum price, but does not guarantee a fill." },
+    { category: "orders", zh: "成交", en: "Fill", zhDefinition: "買賣委託全部或部分完成交易。限價單可能維持未成交狀態。", enDefinition: "When all or part of an order is executed. A limit order may remain unfilled.", zhExample: "查詢委託紀錄，可以分辨已成交和等待中的委託。", enExample: "Check order history to distinguish filled orders from pending ones." },
+    { category: "risk", zh: "波動", en: "Volatility", zhDefinition: "價格在一段時間內上下變動的幅度。波動較大時，盈虧變化也可能較大。", enDefinition: "How much a price moves up and down over time. Larger swings can mean larger gains or losses.", zhExample: "短期漲跌不代表商品適合你的風險承受度。", enExample: "Short-term price moves do not tell you whether an asset fits your risk tolerance." },
+    { category: "risk", zh: "分散投資", en: "Diversification", zhDefinition: "把資金分配到不同公司、產業或資產，降低單一標的事件的影響，但不能消除風險。", enDefinition: "Spreading investments across companies, industries, or assets can reduce the impact of one holding, but cannot remove risk.", zhExample: "持有多家公司可以降低單一公司事件的影響，市場下跌時仍可能虧損。", enExample: "Owning several companies can reduce single-company risk, but a market decline can still cause losses." },
+    { category: "risk", zh: "投資報酬", en: "Investment return", zhDefinition: "投資價值和期間內現金流的變化；可能是正報酬，也可能是負報酬。", enDefinition: "The change in an investment's value and cash flows over time. Returns can be positive or negative.", zhExample: "先看清楚期間與費用，再比較報酬數字。", enExample: "Check the time period and fees before comparing return figures." },
+    { category: "risk", zh: "可用資金", en: "Available cash", zhDefinition: "帳戶中尚可用來下單的現金。掛單或已買進的部位可能影響可用餘額。", enDefinition: "Cash still available for orders. Pending orders and completed purchases may reduce it.", zhExample: "下單後查看帳戶餘額，確認待成交保留資金。", enExample: "After placing an order, review the balance and any cash reserved for pending orders." },
+    { category: "markets", zh: "交易幣別", en: "Trading currency", zhDefinition: "商品交易和帳戶記帳使用的貨幣。跨市場投資可能還有換匯成本與匯率風險。", enDefinition: "The currency used to trade and record an asset. Cross-market investing may add conversion costs and exchange-rate risk.", zhExample: "臺股常以 TWD 計價，美股常以 USD 計價。", enExample: "Taiwan stocks are commonly priced in TWD; U.S. stocks are commonly priced in USD." },
+    { category: "markets", zh: "持倉", en: "Position", zhDefinition: "帳戶目前持有的商品與數量。持倉市值會隨價格改變。", enDefinition: "The assets and quantities currently held in an account. Position value changes with market prices.", zhExample: "買進成交後，到持倉頁查看股數與示意市值。", enExample: "After a buy fills, check the holdings page for share quantity and illustrative value." },
+    { category: "markets", zh: "交易時段", en: "Trading session", zhDefinition: "交易所允許一般交易的時間；不同市場的日程與時區不同。", enDefinition: "The hours when an exchange allows regular trading. Schedules and time zones differ by market.", zhExample: "下單前確認市場是否開市，以及券商提供哪些委託時段。", enExample: "Before ordering, check whether the market is open and what order sessions your broker supports." }
+  ];
   const LESSONS = [
     { id: "shares", title: "股票是什麼？", subtitle: "從一股開始理解公司所有權", duration: "4 分鐘", icon: "◉", lead: "買進一家公司的一股，代表你持有這家公司很小的一部分。股價會上下變動，獲利和虧損都有可能。", sections: [{ title: "股價不是保證收益", text: "股票價格由市場買賣形成。公司營運、投資人預期與整體市場都可能影響價格；過去上漲不代表未來一定上漲。" }, { title: "先學會看，再決定買不買", text: "先辨認公司名稱、股票代號、價格和交易幣別。臺股常見數字代號；美股常以英文字母代號表示。" }], question: "買進一股股票，最接近下列哪個意思？", options: ["把錢存進銀行並保證利息", "持有公司的一小部分", "借錢給券商"], answer: 1, explanation: "答對了。一股代表公司所有權的一小部分，但股價可能上漲也可能下跌。" },
     { id: "research", title: "股票、ETF 與挑選標的", subtitle: "先知道自己買的是什麼", duration: "5 分鐘", icon: "▦", lead: "投資前先了解買進的是一家公司，還是包含多個標的的基金。商品名稱不同，持有內容、風險和費用也不同。", sections: [{ title: "個股代表單一公司", text: "買進個股前，可以先了解公司提供什麼產品或服務、主要營收來源、競爭者和可能面臨的風險。看懂公司不代表能預測股價。" }, { title: "ETF 通常持有一籃子資產", text: "ETF 可能追蹤一個市場指數、產業或其他策略。分散在多個標的能降低單一公司事件的影響，但仍會受整體市場波動。" }, { title: "閱讀商品資料再下單", text: "查看商品說明、持有內容、管理方式與相關費用。不要只因為近期漲幅或網路熱門討論就買進。" }], question: "ETF 和單一公司股票常見的差異是什麼？", options: ["ETF 的價格不會下跌", "ETF 常包含多個標的，但仍有市場風險", "持有 ETF 就等於保證分散獲利"], answer: 1, explanation: "正確。ETF 常包含一籃子標的，但價格仍會波動，分散也不代表保證獲利。" },
@@ -80,6 +101,8 @@
   let currentView = "learn";
   let currentMarket = "TW";
   let searchTerm = "";
+  let glossarySearch = "";
+  let glossaryCategory = "all";
   let selectedChartSymbol = "2330";
   let chartMode = "line";
   let currentLessonId = "shares";
@@ -255,13 +278,36 @@
     const nextLesson = lessons.find((lesson) => !completed.includes(lesson.id)) || lessons[0];
     return `${pageHeading("BEGINNER PATH / 新手學習路線", "從零開始，學會看懂股票與下單", "用白話圖解、短課程和模擬練習，一步一步建立投資基本概念。", false)}
       <section class="learning-hero"><div class="learning-hero-copy"><div class="learning-tag">零基礎也能開始</div><h2>先看懂，再練習。</h2><p>從股票代表什麼開始，學會讀股價圖、分辨委託方式，再用練習帳戶走一次買賣流程。</p><button class="primary-btn" data-action="open-lesson" data-lesson="${nextLesson.id}">${count === LESSONS.length ? "重新複習課程" : `繼續學習：${nextLesson.title}`}　→</button></div><div class="learning-progress"><div class="progress-top"><span>你的學習進度</span><strong>${count} / ${LESSONS.length} 課</strong></div><div class="progress-track"><span style="width:${percent}%"></span></div><div class="progress-foot"><span>${percent}% 完成</span><span>${count === LESSONS.length ? "基礎課程已完成" : `下一課：${nextLesson.title}`}</span></div><div class="learning-safety"><span>✦</span>只用練習資金，不會連接真實券商</div></div></section>
-      <div class="learning-section-heading"><div><div class="page-kicker">LEARNING PATH / 學習地圖</div><h2 class="section-title">七堂課，建立投資入門概念</h2></div><span class="currency-tag">每課約 4–7 分鐘</span></div>
+      <div class="learning-section-heading"><div><div class="page-kicker">LEARNING PATH / 學習地圖</div><h2 class="section-title">七堂課，建立投資入門概念</h2></div><div class="learning-tool-actions"><span class="currency-tag">每課約 4–7 分鐘</span><button class="quiet-btn glossary-open" data-action="navigate" data-view="glossary">${isEnglish() ? "Investment glossary" : "投資小字典"} ↗</button></div></div>
       <div class="lesson-grid">${lessons.map((lesson, index) => {
         const done = completed.includes(lesson.id);
         const numberLabel = done ? "✓ 已完成" : (isEnglish() ? `Lesson ${index + 1}` : `第 ${index + 1} 課`);
         return `<button class="lesson-card ${done ? "is-complete" : ""}" data-action="open-lesson" data-lesson="${lesson.id}"><div class="lesson-card-top"><span class="lesson-icon">${lesson.icon}</span><span class="lesson-number">${numberLabel}</span></div><h3>${lesson.title}</h3><p>${lesson.subtitle}</p><div class="lesson-card-foot"><span>${lesson.duration}</span><span>${done ? "再看一次 ↗" : "開始學習 →"}</span></div></button>`;
       }).join("")}</div>
       <div class="learning-disclaimer"><span>ⓘ</span><p>課程是投資教育與模擬練習，不是個人化投資建議。股票價格會波動，投入資金前先理解商品與風險。</p></div>`;
+  }
+  function matchingGlossaryTerms() {
+    const query = glossarySearch.trim().toLowerCase();
+    return GLOSSARY_TERMS.filter((term) => {
+      const categoryMatch = glossaryCategory === "all" || term.category === glossaryCategory;
+      const searchMatch = !query || `${term.zh} ${term.en} ${term.zhDefinition} ${term.enDefinition} ${term.zhExample} ${term.enExample}`.toLowerCase().includes(query);
+      return categoryMatch && searchMatch;
+    });
+  }
+  function glossaryResults() {
+    const terms = matchingGlossaryTerms();
+    if (!terms.length) return `<div class="empty-state glossary-empty">${isEnglish() ? "No matching terms. Try another word or category." : "找不到相符名詞，試試其他關鍵字或分類。"}</div>`;
+    const categoryNames = isEnglish()
+      ? { basics: "Basics", charts: "Charts", orders: "Orders", risk: "Risk", markets: "Markets" }
+      : { basics: "基礎概念", charts: "圖表", orders: "下單", risk: "風險", markets: "市場" };
+    return terms.map((term) => `<article class="glossary-card"><div class="glossary-card-top"><span class="glossary-category">${categoryNames[term.category]}</span><span class="glossary-term-en">${isEnglish() ? term.zh : term.en}</span></div><h3>${isEnglish() ? term.en : term.zh}</h3><p>${isEnglish() ? term.enDefinition : term.zhDefinition}</p><div class="glossary-example"><strong>${isEnglish() ? "Example" : "例子"}</strong><span>${isEnglish() ? term.enExample : term.zhExample}</span></div></article>`).join("");
+  }
+  function glossaryPage() {
+    const categories = isEnglish()
+      ? [["all", "All"], ["basics", "Basics"], ["charts", "Charts"], ["orders", "Orders"], ["risk", "Risk"], ["markets", "Markets"]]
+      : [["all", "全部"], ["basics", "基礎概念"], ["charts", "圖表"], ["orders", "下單"], ["risk", "風險"], ["markets", "市場"]];
+    const terms = matchingGlossaryTerms();
+    return `<button class="lesson-back" data-action="navigate" data-view="learn">← ${isEnglish() ? "Back to learning" : "返回學習中心"}</button>${pageHeading(isEnglish() ? "BEGINNER TOOL / LEARNING" : "新手工具 / 學習", isEnglish() ? "Investment glossary" : "投資小字典", isEnglish() ? "Search common investing terms and read a plain-language explanation with an example." : "查找常見投資名詞，搭配白話解釋與情境例子。", false)}<section class="panel glossary-toolbar"><label class="search-box glossary-search">${iconSvg("<circle cx='11' cy='11' r='7'/><path d='m20 20-4-4'/>")}<input id="glossary-search" type="search" value="${escapeHtml(glossarySearch)}" placeholder="${isEnglish() ? "Search Chinese or English terms" : "搜尋中英文名詞"}" autocomplete="off"></label><div class="glossary-categories" role="group" aria-label="${isEnglish() ? "Term categories" : "名詞分類"}">${categories.map(([key, label]) => `<button class="market-option ${glossaryCategory === key ? "active" : ""}" data-action="glossary-category" data-category="${key}" aria-pressed="${glossaryCategory === key}">${label}</button>`).join("")}</div><div class="glossary-count" id="glossary-count">${isEnglish() ? `Showing ${terms.length} terms` : `目前顯示 ${terms.length} 個名詞`}</div></section><div class="glossary-grid" id="glossary-results" aria-live="polite">${glossaryResults()}</div><div class="learning-disclaimer"><span>ⓘ</span><p>${isEnglish() ? "This glossary is for learning. Definitions are simplified; review product documents and current broker information before investing." : "名詞解釋僅供入門學習，內容經過簡化；實際投資前仍要閱讀商品文件與券商最新資訊。"}</p></div>`;
   }
   function lessonVisual(lesson) {
     if (lesson.id === "shares") return `<div class="lesson-visual ownership-visual"><div class="visual-heading"><div><strong>一家公司由許多股份組成</strong><span>一股代表其中很小的一份</span></div><span class="visual-chip">所有權示意</span></div><div class="share-units"><div class="share-unit active"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div><div class="share-unit"></div></div><div class="visual-caption"><span><i class="dot-green"></i>你持有的一股</span><span><i class="dot-gray"></i>其他股份</span><small>示意圖，不代表實際持股比例</small></div></div>`;
@@ -302,7 +348,7 @@
     return `${pageHeading("PRACTICE / ORDER TICKET", "模擬下單", "一步一步核對標的、委託方式、股數和金額；每個欄位都有入門提示。", false)}
       <div class="order-layout"><section class="order-panel"><div class="order-header"><h2 class="panel-title">委託內容</h2><span class="demo-pill">模擬委託</span></div><div class="side-switch"><button class="side-btn ${orderDraft.side === "buy" ? "active buy" : ""}" data-action="side" data-side="buy">買入</button><button class="side-btn ${orderDraft.side === "sell" ? "active sell" : ""}" data-action="side" data-side="sell">賣出</button></div>
       <div class="field" style="margin-top:17px"><label class="field-label" for="symbol-select">市場與商品<span class="field-help">先核對代號、公司名稱與幣別</span></label><div class="symbol-select-wrap"><select class="field-control symbol-select" id="symbol-select"><optgroup label="臺股・TWD">${symbols.filter((item) => item.market === "TW").map((item) => `<option value="${item.symbol}" ${item.symbol === q.symbol ? "selected" : ""}>${item.symbol}　${item.name}</option>`).join("")}</optgroup><optgroup label="美股・USD">${symbols.filter((item) => item.market === "US").map((item) => `<option value="${item.symbol}" ${item.symbol === q.symbol ? "selected" : ""}>${item.symbol}　${item.name}</option>`).join("")}</optgroup></select><span class="select-chevron">⌄</span></div><div class="symbol-detail"><div><div class="symbol-detail-name">${q.symbol}　${q.name}</div><div class="symbol-detail-sub">${q.exchange} · ${currencyLabel(q.currency)}</div></div><div><div class="symbol-detail-price">${money(q.price, q.currency)}</div><div class="symbol-detail-sub ${toneClass(q)}" style="text-align:right">${q.change > 0 ? "+" : ""}${number(q.change, 2)}%</div></div></div><p class="field-teaching">股票代號用來辨認商品；臺股金額以新臺幣計，美股金額以美元計。</p></div>
-      <div class="field"><div class="field-label">委託方式</div><div class="order-type-tabs"><button class="type-option ${orderDraft.type === "market" ? "active" : ""}" data-action="order-type" data-type="market">市價</button><button class="type-option ${orderDraft.type === "limit" ? "active" : ""}" data-action="order-type" data-type="limit">限價</button></div><p class="field-teaching">市價單按市場價格尋找成交；限價單自己設定價格，但可能等不到成交。</p></div>
+      <div class="field"><div class="field-label">委託方式</div><div class="order-type-tabs"><button class="type-option ${orderDraft.type === "market" ? "active" : ""}" data-action="order-type" data-type="market">市價</button><button class="type-option ${orderDraft.type === "limit" ? "active" : ""}" data-action="order-type" data-type="limit">限價</button></div><p class="field-teaching">市價單按市場價格尋找成交；限價單自己設定價格，但可能等不到成交。</p><button class="text-btn glossary-inline" data-action="open-glossary" data-category="orders">${isEnglish() ? "Learn order terms →" : "查看下單名詞 →"}</button></div>
       ${orderDraft.type === "limit" ? `<div class="field"><label class="field-label" for="limit-price">委託價格<span class="field-help">${q.currency === "TWD" ? "每股 TWD" : "每股 USD"}</span></label><div class="input-with-unit"><input class="field-control" id="limit-price" type="number" min="0.01" step="${q.currency === "TWD" ? "0.1" : "0.01"}" value="${escapeHtml(orderDraft.limitPrice || String(q.price))}"><span class="input-unit">${q.currency}</span></div></div>` : ""}
       <div class="field"><label class="field-label" for="quantity">股數<span class="field-help">可用 ${orderDraft.side === "sell" ? `${number(preview.shares)} 股` : money(preview.cash, q.currency)}</span></label><div class="input-with-unit"><input class="field-control" id="quantity" type="number" min="1" max="1000000" step="1" value="${escapeHtml(orderDraft.quantity)}" inputmode="numeric"><span class="input-unit">股</span></div><p class="field-teaching">股數 × 每股價格 ≈ 預估委託金額。練習先從小股數開始。</p></div>
       <div class="estimate-box" id="order-estimate"><div class="estimate-line"><span>預估委託價格</span><strong>${money(estimated, q.currency)} / 股</strong></div><div class="estimate-line"><span>委託股數</span><strong>${number(preview.qty)} 股</strong></div><div class="estimate-line total"><span>預估委託金額</span><strong>${money(preview.amount, q.currency)}</strong></div></div>
@@ -353,6 +399,7 @@
   function render() {
     const view = currentView === "learn" ? learnPage()
       : currentView === "lesson" ? lessonPage(currentLessonId)
+      : currentView === "glossary" ? glossaryPage()
       : currentView === "market" ? marketPage(false)
       : currentView === "watchlist" ? marketPage(true)
       : currentView === "trade" ? tradePage()
@@ -483,7 +530,12 @@
       localStorage.setItem("papertrade.language", language);
       render();
     }
-    if (action === "navigate") go(button.dataset.view);
+    if (action === "navigate") {
+      if (button.dataset.view === "glossary") { glossaryCategory = "all"; glossarySearch = ""; }
+      go(button.dataset.view);
+    }
+    if (action === "open-glossary") { glossaryCategory = button.dataset.category || "all"; glossarySearch = ""; go("glossary"); }
+    if (action === "glossary-category") { glossaryCategory = button.dataset.category || "all"; render(); }
     if (action === "market") { currentMarket = button.dataset.market; selectedChartSymbol = activeQuotes()[0].symbol; searchTerm = ""; render(); }
     if (action === "lesson-market") { currentMarket = button.dataset.market; selectedChartSymbol = activeQuotes()[0].symbol; render(); }
     if (action === "chart-mode") { chartMode = button.dataset.mode; render(); }
@@ -537,6 +589,17 @@
     if (price) orderDraft.limitPrice = price.value;
   }
   document.addEventListener("input", (event) => {
+    if (event.target.id === "glossary-search") {
+      const cursor = event.target.selectionStart;
+      glossarySearch = event.target.value;
+      const results = document.getElementById("glossary-results");
+      if (results) results.innerHTML = glossaryResults();
+      const count = document.getElementById("glossary-count");
+      const total = matchingGlossaryTerms().length;
+      if (count) count.textContent = isEnglish() ? `Showing ${total} terms` : `目前顯示 ${total} 個名詞`;
+      const input = document.getElementById("glossary-search");
+      input?.focus(); input?.setSelectionRange(cursor, cursor);
+    }
     if (event.target.id === "market-search") {
       const cursor = event.target.selectionStart;
       searchTerm = event.target.value;

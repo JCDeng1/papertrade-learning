@@ -1,4 +1,4 @@
-const CACHE_NAME = "papertrade-shell-v7";
+const CACHE_NAME = "papertrade-shell-v8";
 const SHELL = ["./", "./index.html", "./styles.css", "./learning.css", "./language.css", "./app.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
