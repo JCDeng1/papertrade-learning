@@ -1,0 +1,14 @@
+{
+  "name": "PaperTrade 紙上交易練習",
+  "short_name": "PaperTrade",
+  "description": "臺股與美股模擬交易練習，不連接真實券商帳戶。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#f4f6fa",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
