@@ -47,10 +47,6 @@
   let chartMode = "line";
   let currentLessonId = "shares";
   const lessonFeedback = {};
-  let selectedChartSymbol = "2330";
-  let chartMode = "line";
-  let currentLessonId = "shares";
-  const lessonFeedback = {};
   let orderDraft = { symbol: "2330", side: "buy", type: "market", quantity: 1, limitPrice: "" };
   let deferredInstallPrompt = null;
   let toastTimer = null;
